@@ -1,32 +1,36 @@
-# Crumby Coloring
+# Crumby coloring
 
-This repository contains a reproducible computational proof of the following
-result:
+**18 is the smallest number of vertices in a connected simple subcubic
+K₄-minor-free graph with no crumby coloring.** József Pintér
+[constructed the 18-vertex graph](https://arxiv.org/pdf/2605.04706#page=2)
+and proved that it admits no crumby coloring. This repository supplies the lower
+bound. Every one of the **4,208,748** eligible graphs through 17 vertices,
+up to isomorphism, has a verifiable coloring.
 
-> **The minimum number of vertices in a connected simple subcubic
-> K4-minor-free graph without a crumby coloring is 18.**
+[Try Pintér’s graph](https://dicnunz.github.io/demos/crumby/) · [Inspect a released certificate](https://dicnunz.github.io/demos/crumby/certificate-inspector.html) · [Read the technical note](docs/TECHNICAL_NOTE.md)
 
-József Pintér constructed the 18-vertex counterexample and proved that it has
-the required properties. His 2026 paper explicitly left open whether 18 was
-the minimum. The computation here establishes the matching lower bound by
-checking every eligible graph through 17 vertices.
+[![Pintér’s graph with f₂ connected to two blue neighbors, g₂ and h₂.](docs/pinter.svg)](https://dicnunz.github.io/demos/crumby/)
 
-## Evidence at a glance
+Each blue vertex may have at most one blue neighbor. Each red vertex needs a
+red neighbor, and no four distinct red vertices may form a path. Here f₂ has
+two blue neighbors. Recoloring h₂ red creates a red path from d₂ through c₂
+and e₂ to h₂. **Remove h₂** and this coloring works.
 
-- **4,208,748** isomorphism classes checked through order 17.
-- A directly verifiable crumby-coloring witness for every graph.
-- A clean regeneration on a different platform reproduced all 51 data hashes.
-- An independent Python verifier passed all 4,208,748 graph/witness records.
-- Both nauty and Traces independently found no isomorphic duplicates at any
-  order, including all 2,917,955 order-17 graphs.
-
-The full argument and scope are in [the technical note](docs/TECHNICAL_NOTE.md).
-This is a reproducible computational proof; it is not yet a peer-reviewed
-publication.
+After cloning, open [docs/examples/index.html](docs/examples/index.html) in a browser.
+It checks all 262,144 colorings of Pintér’s graph and all 131,072 after
+removing h₂. The smaller graph has 28 valid colorings. To compare every
+solution with the Python verifier, run `python3 -m unittest -v test_pinter.py`
+with Node.js installed.
 
 ## Verify the released certificates
 
-Requirements: Python 3, `zstd`, and nauty's `shortg` command. On macOS:
+A second implementation checked every graph and witness. Clean regeneration
+on another platform reproduced all 51 data hashes. Both nauty and Traces
+found no isomorphic duplicates, including among the 2,917,955 graphs of
+order 17. This computational proof has not been peer reviewed.
+
+The checks require Python 3.10 or later, `zstd` and nauty’s `shortg`.
+On macOS, install the two command-line tools with Homebrew.
 
 ```bash
 brew install nauty zstd
@@ -48,26 +52,28 @@ run ends with `release-check=PASS`.
 
 ## Inspect an individual certificate
 
-The [interactive example](https://dicnunz.github.io/demos/crumby/) shows the
-last released order-17 graph and its coloring. Select vertices to try other
-colorings, inspect rule violations, restore the witness, or download the record.
-The example is a saved, checked certificate; it is not a live enumeration.
+Pintér’s graph without h₂ appears in the release as
+[order-17 record 2,720,043](docs/examples/pinter-certificate.json). Its witness
+matches solution 3 of 28 in the interactive example. The
+[correspondence test](test_pinter.py) checks every edge and vertex color after
+relabeling.
 
-To create the same standalone HTML inspector for any released record:
+Generate a standalone inspector for that record or substitute another one-based index.
 
 ```bash
-python3 inspect_certificate.py certs/data --order 17 --index 2917955 --output certificate.html
+python3 inspect_certificate.py certs/data --order 17 --index 2720043 --output certificate.html
 python3 -m unittest -v test_inspect_certificate.py
 ```
 
-The index is one-based. The inspector checks the selected record's adjacency
-key, graph structure, and coloring before writing output. It reuses
-`verify_independent.py`; it is an interface to that verifier, not an additional
-independent verifier. A single record does not certify the complete enumeration.
+The [online inspector](https://dicnunz.github.io/demos/crumby/certificate-inspector.html)
+opens another example, record 2,917,955. Try other colorings, inspect rule
+violations, restore the witness, or download the record. The generator uses
+`verify_independent.py` to check the selected record’s adjacency key, structure,
+and coloring. A single record does not certify the complete enumeration.
 
 ## Regenerate everything
 
-The complete deterministic generation starts from the one-vertex graph:
+The deterministic generator starts from the one-vertex graph.
 
 ```bash
 THREADS=16 CHUNK_SIZE=100000 ./run_all.sh ./reproduction
@@ -89,15 +95,13 @@ The generator requires a C++20 compiler with OpenMP.
 
 ## Credit
 
-- 18-vertex construction and hand proof: **József Pintér**.
-- Exhaustive minimality computation, verification, and release package:
-  **Nicholas Dunzelman with GPT-5.6 Pro / ChatGPT**.
+**József Pintér** constructed the 18-vertex graph and gave the hand proof.
+**Nicholas Dunzelman with GPT-5.6 Pro / ChatGPT** carried out the exhaustive
+minimality computation and produced the verification and release package.
 
 ## References
 
 - J. Pintér, [*Subcubic K4-minor-free graphs without crumby
   colorings*](https://arxiv.org/abs/2605.04706), arXiv:2605.04706 (2026).
-- J. Barát, Z. L. Blázsik, and G. Damásdi, [*Crumby colorings—red-blue vertex
-  partition of subcubic graphs regarding a conjecture of
-  Thomassen*](https://arxiv.org/abs/2108.08118), Discrete Mathematics 346
+- J. Barát, Z. L. Blázsik, and G. Damásdi, [*Crumby colorings*](https://arxiv.org/abs/2108.08118), Discrete Mathematics 346
   (2023) 113281.

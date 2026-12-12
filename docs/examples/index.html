@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crumby coloring | Pintér’s graph</title>
+  <meta name="description" content="Remove one vertex from József Pintér’s graph. Try a coloring and compare all 393,216 assignments across the two graphs.">
+  <meta property="og:title" content="Crumby coloring | Pintér’s graph">
+  <meta property="og:description" content="One vertex makes the difference between 28 valid colorings and none. Test both graphs in your browser.">
+  <link rel="stylesheet" href="explore.css">
+  <script src="colorings.js" defer></script>
+  <script src="explore.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Crumby coloring</h1>
+      <a href="https://github.com/dicnunz/crumby-coloring">Source on GitHub</a>
+    </header>
+    <p class="question">What changes when you remove one vertex from József Pintér’s graph?</p>
+    <ul class="rules">
+      <li><span class="symbol blue" aria-hidden="true"></span>Each blue square can have at most one blue neighbor.</li>
+      <li><span class="symbol red" aria-hidden="true"></span>Each red circle must have at least one red neighbor.</li>
+      <li><span class="chain" aria-hidden="true"></span>Four distinct red vertices must never form a path.</li>
+    </ul>
+    <noscript>
+      <p>Enable JavaScript to recolor the graph. The full graph has no valid coloring.
+      Removing h₂ leaves 28 valid colorings.</p>
+    </noscript>
+    <section id="experiment" aria-label="Try a coloring" hidden>
+      <div class="topline">
+        <button type="button" id="toggle">Remove h₂</button>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div id="diagram" role="group" aria-label="Recolor the vertices" aria-describedby="hint">
+        <svg id="edges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      </div>
+      <div class="feedback">
+        <p id="status" role="status" aria-atomic="true"></p>
+        <div class="actions">
+          <button type="button" id="next" hidden>Next solution</button>
+          <button type="button" id="reset">Reset colors</button>
+        </div>
+      </div>
+      <p id="hint">Select a vertex to switch its color. The outline marks one broken rule at a time.</p>
+    </section>
+    <footer>
+      <h2>Why 18?</h2>
+      <p><a href="https://arxiv.org/pdf/2605.04706#page=2">Pintér’s proof</a> shows why no coloring
+        works on this 18-vertex graph. This page checks every red and blue assignment on it
+        and on the graph left after removing h₂. In the smaller graph, solution 3 of 28
+        matches <a href="pinter-certificate.json">certificate 2,720,043</a> after relabeling.</p>
+      <p>Could a smaller graph fail too? The
+        <a href="https://github.com/dicnunz/crumby-coloring/blob/main/docs/TECHNICAL_NOTE.md">computational proof</a>
+        covers all 4,208,748 connected simple graphs of maximum degree three or less with no
+        K<sub>4</sub> minor through 17 vertices, up to isomorphism. Each has a valid coloring.
+        <a href="certificate-inspector.html">Inspect another 17-vertex graph</a>.</p>
+      <p class="credit">Nicholas Dunzelman with GPT-5.6 Pro / ChatGPT produced the exhaustive search
+        and verification package. The computation has not been peer reviewed.</p>
+    </footer>
+  </main>
+</body>
+</html>
